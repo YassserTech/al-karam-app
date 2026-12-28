@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a12">
+<meta name="robots" content="noindex">
+<title>Magasin Al Karam</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{color-scheme:dark;--bg:#0b1a12;--card:#12251a;--line:#24402f;--text:#f2f7f3;--muted:#a9bfb0;--green:#16A34A;--orange:#F97316}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;min-height:100dvh;display:flex;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;display:flex;flex-direction:column;gap:20px}
+nav{display:flex;justify-content:flex-end;gap:4px}
+nav button{min-width:44px;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:15px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--card);color:var(--text);font-weight:700}
+header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+header img{width:104px;height:104px;border-radius:26px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+p{color:var(--muted);text-wrap:pretty}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}
+h2{font-size:20px}
+ol{padding-inline-start:22px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+a.button{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--green);color:#06210f;font-weight:700;text-decoration:none;text-align:center;padding:0 20px}
+a.button.other{background:transparent;color:var(--text);border:1px solid var(--line)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Langue">
+<button data-lang="fr">FR</button><button data-lang="ar">ع</button><button data-lang="en">EN</button>
+</nav>
+<header>
+<img src="/icon.png" alt="">
+<h1 data-t="name"></h1>
+<p data-t="tagline"></p>
+</header>
+<section id="android">
+<h2 data-t="androidTitle"></h2>
+<a class="button" href="https://github.com/YassserTech/al-karam-app/releases/latest/download/al-karam.apk" data-t="androidButton"></a>
+<ol><li data-t="android1"></li><li data-t="android2"></li><li data-t="android3"></li></ol>
+</section>
+<section id="ios">
+<h2 data-t="iosTitle"></h2>
+<a class="button" href="/" data-t="iosButton"></a>
+<ol><li data-t="ios1"></li><li data-t="ios2"></li></ol>
+</section>
+<a class="button other" id="browser" href="/" data-t="browser"></a>
+</main>
+<script>
+var names = {"fr":"Magasin Al Karam","ar":"متجر الكرم","en":"Store Al Karam"}, taglines = {"fr":"Bienvenue dans votre magasin, on s’occupe de votre commande","ar":"مرحباً بك في متجرك، طلبك علينا","en":"Welcome to your store, we’ve got your order"};
+var text = {
+ fr:{androidTitle:'Sur Android',androidButton:'Télécharger l’application',android1:'Ouvrez le fichier téléchargé.',android2:'Si le téléphone le demande, autorisez l’installation depuis ce navigateur.',android3:'Touchez « Installer », puis créez votre compte.',iosTitle:'Sur iPhone',iosButton:'Ouvrir la boutique',ios1:'Dans Safari, touchez le bouton Partager.',ios2:'Choisissez « Sur l’écran d’accueil » pour la retrouver comme une application.',browser:'Commander dans le navigateur'},
+ ar:{androidTitle:'على أندرويد',androidButton:'تحميل التطبيق',android1:'افتح الملف الذي تم تحميله.',android2:'إذا طلب الهاتف ذلك، اسمح بالتثبيت من هذا المتصفح.',android3:'اضغط «تثبيت»، ثم أنشئ حسابك.',iosTitle:'على آيفون',iosButton:'افتح المتجر',ios1:'في سفاري، اضغط زر المشاركة.',ios2:'اختر «إضافة إلى الشاشة الرئيسية» لتجده مثل أي تطبيق.',browser:'اطلب من المتصفح'},
+ en:{androidTitle:'On Android',androidButton:'Download the app',android1:'Open the downloaded file.',android2:'If your phone asks, allow installs from this browser.',android3:'Tap “Install”, then create your account.',iosTitle:'On iPhone',iosButton:'Open the shop',ios1:'In Safari, tap the Share button.',ios2:'Choose “Add to Home Screen” to keep it like an app.',browser:'Order in the browser'}
+};
+function show(lang){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  var words=Object.assign({name:names[lang],tagline:taglines[lang]},text[lang]);
+  document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=words[el.dataset.t]});
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){show(b.dataset.lang)}});
+var asked=(navigator.language||'').slice(0,2); show(text[asked]?asked:'fr');
+// Show only what this phone can use; a computer sees both.
+var ua=navigator.userAgent, android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+document.getElementById('android').hidden=ios;
+document.getElementById('ios').hidden=android;
+document.getElementById('browser').hidden=ios;
+</script>
+</body>
+</html>
