@@ -30,6 +30,98 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js" defer></script><script src="/_expo/static/js/web/__common-4258f1d805515667041e2eb89545d60c.js" defer></script><script src="/_expo/static/js/web/entry-5f01a964f951344ae1cccfcc300c8455.js" defer></script>
+<!-- The launch screen of the web app: it covers the page until the app has
+     drawn its first words. scripts/make-web-site.mjs fills it in and puts it in
+     index.html. It continues the phone's own splash: same colour, same tile in
+     the same place. -->
+<style>
+@font-face{font-family:boot-latin;src:url(/splash/latin.ttf);font-display:swap}
+@font-face{font-family:boot-arabic;src:url(/splash/arabic.ttf);font-display:swap}
+body{background:#0b1a12}
+#boot{position:fixed;inset:0;z-index:9999;background:#0b1a12;color:#f2f7f3;font-family:boot-latin,system-ui,sans-serif;transition:opacity .35s cubic-bezier(.22,1,.36,1)}
+#boot[dir=rtl]{font-family:boot-arabic,system-ui,sans-serif}
+#boot.done{opacity:0;pointer-events:none}
+#boot .awning{position:absolute;inset:0 0 auto;display:flex;height:calc(58px + env(safe-area-inset-top));filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:boot-unroll .7s cubic-bezier(.22,1,.36,1) both}
+#boot .awning i{flex:1;background:#F97316;border-radius:0 0 26px 26px}
+#boot .awning i:nth-child(even){background:#16A34A}
+#boot img{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px}
+#boot .words{position:absolute;left:24px;right:24px;top:calc(50% + 92px);text-align:center;animation:boot-rise .6s .12s cubic-bezier(.22,1,.36,1) both}
+#boot h1{margin:0;font-size:30px;line-height:1.25;font-weight:400;text-wrap:balance}
+#boot h1 b{font-weight:400;color:#4ade80}
+#boot p{margin:8px auto 0;max-width:28ch;font-size:15px;line-height:1.5;color:#a9bfb0;font-family:system-ui,sans-serif;text-wrap:balance}
+#boot .cart{position:absolute;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));width:180px;height:100px;margin-left:-90px;overflow:visible}
+#boot[dir=rtl] .cart{transform:scaleX(-1)}
+#boot .ride{animation:boot-ride .34s ease-in-out infinite alternate}
+#boot .food{animation:boot-drop 1.9s cubic-bezier(.3,.7,.4,1) both infinite}
+#boot .food:nth-of-type(2){animation-delay:.22s}
+#boot .food:nth-of-type(3){animation-delay:.44s}
+#boot .food:nth-of-type(4){animation-delay:.66s}
+#boot .wheel{transform-box:fill-box;transform-origin:center;animation:boot-spin .5s linear infinite}
+#boot .lane{animation:boot-drive .5s linear infinite}
+@keyframes boot-unroll{from{transform:translateY(-105%)}}
+@keyframes boot-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes boot-drive{to{transform:translateX(-24px)}}
+@keyframes boot-drop{0%{opacity:0;transform:translateY(-34px)}8%{opacity:1}22%{transform:translateY(3px)}28%,78%{opacity:1;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(14px)}}
+@keyframes boot-ride{to{transform:translateY(-1.5px)}}
+@keyframes boot-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#boot *,#boot *::after{animation:none!important}}
+</style>
+<div id="boot" role="status">
+  <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <img src="/logo.png" alt="">
+  <div class="words"><h1></h1><p></p></div>
+  <svg class="cart" viewBox="0 0 180 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="88" width="156" height="10" rx="5" fill="#24402f"/>
+    <svg x="12" y="88" width="156" height="10" overflow="hidden"><path class="lane" d="M4 5H200" stroke="#f2f7f3" stroke-width="2" stroke-dasharray="12 12" stroke-linecap="butt"/></svg>
+    <g class="ride">
+      <g class="food"><circle cx="78" cy="42" r="10" fill="#ef4444"/><path d="M78 33q0-6 5-7" stroke="#4ade80" stroke-width="3"/></g>
+      <g class="food"><rect x="86" y="20" width="12" height="40" rx="6" fill="#e9b96e" transform="rotate(16 92 40)"/><path d="M90 29l8 3M88 37l8 3" stroke="#a9712f" stroke-width="2"/></g>
+      <g class="food"><path d="M101 33l7-8 7 8v24h-14z" fill="#f2f7f3"/><rect x="101" y="38" width="14" height="8" fill="#60a5fa"/></g>
+      <g class="food"><path d="M113 36q8-5 11 1l-7 19z" fill="#F97316"/><path d="M119 34l2-9M120 35l8-6" stroke="#4ade80" stroke-width="3"/></g>
+      <path d="M62 48h68l-8 24H72z" fill="#0b1a12" stroke="#f2f7f3" stroke-width="3.5"/>
+      <path d="M50 36h8l14 36M82 52l2 16M96 52v16M110 52l-2 16" stroke="#f2f7f3" stroke-width="3.5"/>
+    </g>
+    <g class="wheel"><circle cx="78" cy="81" r="6" stroke="#f2f7f3" stroke-width="3"/><path d="M78 77v8" stroke="#f2f7f3" stroke-width="2"/></g>
+    <g class="wheel"><circle cx="116" cy="81" r="6" stroke="#f2f7f3" stroke-width="3"/><path d="M116 77v8" stroke="#f2f7f3" stroke-width="2"/></g>
+  </svg>
+</div>
+<script>
+(function () {
+  var names = {"fr":"Magasin Al Karam","ar":"متجر الكرم","en":"Store Al Karam"};
+  var taglines = {"fr":"Bienvenue dans votre magasin, on s’occupe de votre commande","ar":"مرحباً بك في متجرك، طلبك علينا","en":"Welcome to your store, we’ve got your order"};
+  var lang = 'fr';
+  try {
+    var saved = localStorage.getItem('al-karam.language');
+    if (names[saved]) lang = saved;
+  } catch (e) {}
+  var boot = document.getElementById('boot');
+  boot.lang = lang;
+  if (lang === 'ar') boot.dir = 'rtl';
+  var words = names[lang].split(' ');
+  var last = document.createElement('b');
+  last.textContent = words.pop();
+  boot.querySelector('h1').append(words.join(' ') + ' ', last);
+  boot.querySelector('p').textContent = taglines[lang];
+
+  var started = Date.now();
+  var root = document.getElementById('root');
+  function leave() {
+    observer.disconnect();
+    clearTimeout(giveUp);
+    // Long enough for the awning to finish on a fast phone.
+    setTimeout(function () {
+      boot.classList.add('done');
+      setTimeout(function () { boot.remove(); }, 400);
+    }, Math.max(0, 1200 - (Date.now() - started)));
+  }
+  var observer = new MutationObserver(function () {
+    if (root.textContent.trim()) leave();
+  });
+  observer.observe(root, { childList: true, subtree: true, characterData: true });
+  var giveUp = setTimeout(leave, 15000);
+})();
+</script>
+
+  <script src="/_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js" defer></script><script src="/_expo/static/js/web/__common-e36f4ee3234de5b8a128c6af841dda4d.js" defer></script><script src="/_expo/static/js/web/entry-8750ca08c2cd48462963cd15fc8c78b5.js" defer></script>
 </body>
 </html>
